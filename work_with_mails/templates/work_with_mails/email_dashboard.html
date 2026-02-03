@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .dashboard-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .single-email-card {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+            color: white;
+        }
+        .bulk-email-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .nav-link-custom {
+            color: rgba(255,255,255,0.8);
+            transition: color 0.3s ease;
+        }
+        .nav-link-custom:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link nav-link-custom" href="{% url 'email_dashboard' %}">
+                    <i class="fas fa-envelope"></i> Email Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="text-center text-white mb-5">
+            <h1><i class="fas fa-paper-plane"></i> Email Management</h1>
+            <p class="lead">Send emails to your users easily</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row g-4">
+            <!-- Stats Card -->
+            <div class="col-md-4">
+                <div class="card dashboard-card stats-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-users card-icon"></i>
+                        <h3 class="card-title">Total Users</h3>
+                        <h1 class="display-3 fw-bold">{{ users_count }}</h1>
+                        <p class="card-text">Registered users in the system</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Single Email Card -->
+            <div class="col-md-4">
+                <div class="card dashboard-card single-email-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-envelope card-icon"></i>
+                        <h3 class="card-title">Send Single Email</h3>
+                        <p class="card-text">Send an email to a specific user</p>
+                        <a href="{% url 'send_single_email' %}" class="btn btn-light btn-lg mt-3">
+                            <i class="fas fa-arrow-right"></i> Send Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bulk Email Card -->
+            <div class="col-md-4">
+                <div class="card dashboard-card bulk-email-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-mail-bulk card-icon"></i>
+                        <h3 class="card-title">Send Bulk Email</h3>
+                        <p class="card-text">Send emails to multiple users at once</p>
+                        <a href="{% url 'send_bulk_email' %}" class="btn btn-light btn-lg mt-3">
+                            <i class="fas fa-arrow-right"></i> Bulk Send
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

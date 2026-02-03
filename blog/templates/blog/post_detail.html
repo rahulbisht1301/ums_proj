@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }} - TechBlog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #242424;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header */
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #242424;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .btn-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #242424;
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: #f2f2f2;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-back:hover {
+            background: #e6e6e6;
+        }
+        
+        /* Article Container */
+        .article-container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        
+        /* Article Header */
+        .article-header {
+            margin-bottom: 35px;
+        }
+        
+        .article-title {
+            font-family: 'Georgia', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #242424;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        
+        .article-subtitle {
+            font-family: 'Georgia', serif;
+            font-size: 1.4rem;
+            color: #6b6b6b;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+            border-top: 1px solid #e6e6e6;
+            border-bottom: 1px solid #e6e6e6;
+        }
+        
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #242424;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .author-info {
+            flex: 1;
+        }
+        
+        .author-name {
+            font-weight: 600;
+            color: #242424;
+            margin-bottom: 2px;
+        }
+        
+        .article-date {
+            font-size: 0.9rem;
+            color: #6b6b6b;
+        }
+        
+        .article-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .action-btn {
+            color: #6b6b6b;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .action-btn:hover {
+            color: #242424;
+        }
+        
+        /* Featured Image */
+        .featured-image {
+            width: 100%;
+            margin: 40px 0;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #f2f2f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+        
+        .featured-image img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .featured-image i {
+            font-size: 5rem;
+            color: #ccc;
+        }
+        
+        /* Article Content */
+        .article-content {
+            font-family: 'Georgia', serif;
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #242424;
+        }
+        
+        .article-content p {
+            margin-bottom: 30px;
+        }
+        
+        .article-content h2 {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 50px 0 25px;
+            color: #242424;
+        }
+        
+        .article-content h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            color: #242424;
+        }
+        
+        .article-content code {
+            background: #f2f2f2;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .article-content pre {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 30px 0;
+            border: 1px solid #e6e6e6;
+        }
+        
+        .article-content ul, .article-content ol {
+            margin: 25px 0;
+            padding-left: 25px;
+        }
+        
+        .article-content li {
+            margin-bottom: 15px;
+        }
+        
+        .article-content blockquote {
+            border-left: 3px solid #242424;
+            padding-left: 25px;
+            margin: 30px 0;
+            font-style: italic;
+            color: #6b6b6b;
+        }
+        
+        /* Topic Tag */
+        .topic-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #f2f2f2;
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #242424;
+            margin-bottom: 20px;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 25px 0;
+            border-top: 1px solid #e6e6e6;
+            margin-top: 50px;
+            font-size: 0.95rem;
+            color: #6b6b6b;
+        }
+        
+        .stats-bar span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Related Posts */
+        .related-section {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            border-top: 1px solid #e6e6e6;
+        }
+        
+        .related-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #242424;
+            margin-bottom: 30px;
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .related-card {
+            transition: all 0.3s;
+        }
+        
+        .related-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .related-card h4 {
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #242424;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        
+        .related-card:hover h4 {
+            color: #000;
+        }
+        
+        .related-card p {
+            font-size: 0.85rem;
+            color: #6b6b6b;
+            line-height: 1.5;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #6b6b6b;
+            border-top: 1px solid #e6e6e6;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+            .article-title {
+                font-size: 2rem;
+            }
+            .article-subtitle {
+                font-size: 1.1rem;
+            }
+            .article-content {
+                font-size: 1.1rem;
+            }
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'post_list' %}" class="logo">
+                <i class="fab fa-medium"></i>
+                TechBlog
+            </a>
+            
+            <div class="header-actions">
+                <a href="{% url 'post_list' %}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> All Articles
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Article -->
+    <article class="article-container">
+        <!-- Header -->
+        <header class="article-header">
+            <span class="topic-tag">{{ post.get_topic_display }}</span>
+            
+            <h1 class="article-title">{{ post.title }}</h1>
+            
+            <p class="article-subtitle">{{ post.content|truncatewords:20 }}</p>
+            
+            <div class="article-meta">
+                <div class="author-avatar">{{ post.author|slice:":1"|upper }}</div>
+                <div class="author-info">
+                    <div class="author-name">{{ post.author }}</div>
+                    <div class="article-date">{{ post.read_time }} min read · {{ post.created_at|date:"M d, Y" }}</div>
+                </div>
+                <div class="article-actions">
+                    <span class="action-btn"><i class="far fa-bookmark"></i></span>
+                    <span class="action-btn"><i class="fas fa-play-circle"></i></span>
+                    <span class="action-btn"><i class="fas fa-share"></i></span>
+                    <span class="action-btn"><i class="fas fa-ellipsis"></i></span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Featured Image -->
+        <div class="featured-image">
+            {% if post.image_url %}
+                <img src="{{ post.image_url }}" alt="{{ post.title }}">
+            {% else %}
+                {% if post.topic == 'ai' %}<i class="fas fa-robot"></i>
+                {% elif post.topic == 'web' %}<i class="fas fa-code"></i>
+                {% elif post.topic == 'cloud' %}<i class="fas fa-cloud"></i>
+                {% elif post.topic == 'security' %}<i class="fas fa-shield-halved"></i>
+                {% elif post.topic == 'mobile' %}<i class="fas fa-mobile-screen"></i>
+                {% elif post.topic == 'data' %}<i class="fas fa-database"></i>
+                {% elif post.topic == 'devops' %}<i class="fas fa-gears"></i>
+                {% elif post.topic == 'blockchain' %}<i class="fas fa-link"></i>
+                {% else %}<i class="fas fa-newspaper"></i>
+                {% endif %}
+            {% endif %}
+        </div>
+        
+        <!-- Content -->
+        <div class="article-content">
+            {{ post.content|linebreaks }}
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats-bar">
+            <span><i class="far fa-hand"></i> {{ post.id|add:200 }}</span>
+            <span><i class="far fa-comment"></i> {{ post.id|add:10 }}</span>
+        </div>
+    </article>
+    
+    <!-- Related Posts -->
+    {% if related_posts %}
+    <section class="related-section">
+        <h3 class="related-title">More from TechBlog</h3>
+        <div class="related-grid">
+            {% for related in related_posts %}
+            <a href="{% url 'post_detail' related.id %}" class="related-card">
+                <h4>{{ related.title }}</h4>
+                <p>{{ related.content|truncatewords:15 }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    
+    <!-- Footer -->
+    <footer>
+        <p>Help · Status · About · Careers · Press · Blog · Privacy · Terms</p>
+    </footer>
+</body>
+</html>

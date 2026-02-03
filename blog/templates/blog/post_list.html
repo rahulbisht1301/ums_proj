@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBlog - Latest in Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #242424;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header */
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1336px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #242424;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            border-radius: 20px;
+            padding: 10px 18px;
+            width: 240px;
+            transition: all 0.3s;
+        }
+        
+        .search-box:focus-within {
+            background: #f0f0f0;
+        }
+        
+        .search-box input {
+            background: none;
+            border: none;
+            outline: none;
+            color: #242424;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        
+        .search-box i {
+            color: #6b6b6b;
+            margin-right: 10px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .btn-write {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6b6b6b;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        
+        .btn-write:hover {
+            color: #242424;
+        }
+        
+        .btn-home {
+            background: #242424;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-home:hover {
+            background: #000;
+        }
+        
+        /* Main Layout */
+        .main-container {
+            max-width: 1336px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 220px 1fr 340px;
+            gap: 50px;
+            padding: 40px 50px;
+        }
+        
+        /* Left Sidebar */
+        .sidebar-left {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-bottom: 25px;
+        }
+        
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #242424;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        .nav-menu a:hover {
+            color: #000;
+        }
+        
+        .nav-menu a.active {
+            font-weight: 600;
+        }
+        
+        .nav-menu i {
+            width: 24px;
+            font-size: 1.2rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            border-left: 1px solid #e6e6e6;
+            border-right: 1px solid #e6e6e6;
+            padding: 0 40px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 30px;
+            border-bottom: 1px solid #e6e6e6;
+            margin-bottom: 30px;
+        }
+        
+        .tab {
+            padding: 15px 0;
+            color: #6b6b6b;
+            font-size: 0.95rem;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+        
+        .tab:hover {
+            color: #242424;
+        }
+        
+        .tab.active {
+            color: #242424;
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #242424;
+        }
+        
+        /* Blog Post Card */
+        .post-card {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0;
+            border-bottom: 1px solid #e6e6e6;
+            transition: all 0.3s;
+        }
+        
+        .post-card:hover {
+            background: #fafafa;
+            margin: 0 -20px;
+            padding: 30px 20px;
+        }
+        
+        .post-content {
+            flex: 1;
+        }
+        
+        .post-meta-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+        
+        .author-avatar-small {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #242424;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+        
+        .topic-label {
+            color: #6b6b6b;
+        }
+        
+        .topic-label span {
+            color: #242424;
+            font-weight: 500;
+        }
+        
+        .author-name {
+            color: #242424;
+            font-weight: 500;
+        }
+        
+        .post-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #242424;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            transition: color 0.2s;
+        }
+        
+        .post-card:hover .post-title {
+            color: #000;
+        }
+        
+        .post-excerpt {
+            color: #6b6b6b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .post-meta-bottom {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: #6b6b6b;
+        }
+        
+        .post-meta-bottom span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .post-meta-bottom .star {
+            color: #ffc017;
+        }
+        
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+        
+        .post-actions button {
+            background: none;
+            border: none;
+            color: #6b6b6b;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.2s;
+        }
+        
+        .post-actions button:hover {
+            color: #242424;
+        }
+        
+        .post-thumbnail {
+            width: 150px;
+            height: 120px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        
+        .post-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Right Sidebar */
+        .sidebar-right {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+        
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #242424;
+            margin-bottom: 20px;
+        }
+        
+        /* Topics */
+        .topics-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .topic-tag {
+            padding: 8px 16px;
+            background: #f2f2f2;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #242424;
+            transition: all 0.3s;
+        }
+        
+        .topic-tag:hover {
+            background: #e6e6e6;
+        }
+        
+        .topic-tag.active {
+            background: #242424;
+            color: #fff;
+        }
+        
+        .see-more {
+            color: #1a8917;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            display: inline-block;
+            transition: color 0.2s;
+        }
+        
+        .see-more:hover {
+            color: #0f5f0f;
+        }
+        
+        /* Staff Picks */
+        .staff-pick {
+            margin-bottom: 25px;
+        }
+        
+        .staff-pick-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+        
+        .staff-pick-title {
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #242424;
+            line-height: 1.3;
+            transition: color 0.2s;
+        }
+        
+        .staff-pick:hover .staff-pick-title {
+            color: #000;
+        }
+        
+        .staff-pick-date {
+            color: #6b6b6b;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #242424;
+        }
+        
+        .empty-state p {
+            color: #6b6b6b;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr 300px;
+                padding: 30px;
+            }
+            .sidebar-left {
+                display: none;
+            }
+            .main-content {
+                border-left: none;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar-right {
+                display: none;
+            }
+            .main-content {
+                border: none;
+                padding: 0;
+            }
+            .header {
+                padding: 15px 20px;
+            }
+            .search-box {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .post-thumbnail {
+                width: 100px;
+                height: 80px;
+            }
+            .post-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'post_list' %}" class="logo">
+                <i class="fab fa-medium"></i>
+                TechBlog
+            </a>
+            
+            <form method="get" class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" name="search" placeholder="Search" value="{{ search_query|default:'' }}">
+            </form>
+            
+            <div class="header-actions">
+                <a href="#" class="btn-write">
+                    <i class="far fa-pen-to-square"></i>
+                    Write
+                </a>
+                <a href="/" class="btn-home">Home</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Layout -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar-left">
+            <ul class="nav-menu">
+                <li><a href="{% url 'post_list' %}" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#"><i class="far fa-bookmark"></i> Library</a></li>
+                <li><a href="#"><i class="far fa-user"></i> Profile</a></li>
+                <li><a href="#"><i class="far fa-file-lines"></i> Stories</a></li>
+                <li><a href="#"><i class="fas fa-chart-simple"></i> Stats</a></li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="tabs">
+                <a href="{% url 'post_list' %}" class="tab {% if not current_topic %}active{% endif %}">For you</a>
+                <a href="?topic=ai" class="tab {% if current_topic == 'ai' %}active{% endif %}">AI</a>
+                <a href="?topic=web" class="tab {% if current_topic == 'web' %}active{% endif %}">Web Dev</a>
+                <a href="?topic=cloud" class="tab {% if current_topic == 'cloud' %}active{% endif %}">Cloud</a>
+                <a href="?topic=data" class="tab {% if current_topic == 'data' %}active{% endif %}">Data</a>
+                <a href="?topic=security" class="tab {% if current_topic == 'security' %}active{% endif %}">Security</a>
+            </div>
+            
+            {% for post in posts %}
+            <a href="{% url 'post_detail' post.id %}" class="post-card">
+                <div class="post-content">
+                    <div class="post-meta-top">
+                        <div class="author-avatar-small">{{ post.author|slice:":1"|upper }}</div>
+                        <span class="topic-label">In <span>{{ post.get_topic_display }}</span></span>
+                        <span class="topic-label">by</span>
+                        <span class="author-name">{{ post.author }}</span>
+                    </div>
+                    <h2 class="post-title">{{ post.title }}</h2>
+                    <p class="post-excerpt">{{ post.content|truncatewords:30 }}</p>
+                    <div class="post-meta-bottom">
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span>{{ post.created_at|date:"M d, Y" }}</span>
+                        <span><i class="far fa-hand"></i> {{ post.read_time }}K</span>
+                        <span><i class="far fa-comment"></i> {{ post.id|add:10 }}</span>
+                        <div class="post-actions">
+                            <button><i class="far fa-bookmark"></i></button>
+                            <button><i class="fas fa-ellipsis"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-thumbnail">
+                    {% if post.image_url %}
+                        <img src="{{ post.image_url }}" alt="{{ post.title }}">
+                    {% else %}
+                        {% if post.topic == 'ai' %}<i class="fas fa-robot"></i>
+                        {% elif post.topic == 'web' %}<i class="fas fa-code"></i>
+                        {% elif post.topic == 'cloud' %}<i class="fas fa-cloud"></i>
+                        {% elif post.topic == 'security' %}<i class="fas fa-shield-halved"></i>
+                        {% elif post.topic == 'mobile' %}<i class="fas fa-mobile-screen"></i>
+                        {% elif post.topic == 'data' %}<i class="fas fa-database"></i>
+                        {% elif post.topic == 'devops' %}<i class="fas fa-gears"></i>
+                        {% elif post.topic == 'blockchain' %}<i class="fas fa-link"></i>
+                        {% else %}<i class="fas fa-newspaper"></i>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-newspaper"></i>
+                <h3>No articles found</h3>
+                <p>{% if current_topic %}No posts in this topic yet.{% else %}Check back soon for new content!{% endif %}</p>
+            </div>
+            {% endfor %}
+        </main>
+        
+        <!-- Right Sidebar -->
+        <aside class="sidebar-right">
+            <section class="sidebar-section">
+                <h3 class="sidebar-title">Staff Picks</h3>
+                {% for post in posts|slice:":3" %}
+                <a href="{% url 'post_detail' post.id %}" class="staff-pick">
+                    <div class="staff-pick-meta">
+                        <div class="author-avatar-small">{{ post.author|slice:":1"|upper }}</div>
+                        <span class="author-name">{{ post.author }}</span>
+                    </div>
+                    <h4 class="staff-pick-title">{{ post.title|truncatewords:10 }}</h4>
+                    <p class="staff-pick-date">{{ post.created_at|date:"M d" }}</p>
+                </a>
+                {% endfor %}
+                <a href="#" class="see-more">See the full list</a>
+            </section>
+            
+            <section class="sidebar-section">
+                <h3 class="sidebar-title">Recommended topics</h3>
+                <div class="topics-grid">
+                    {% for code, name in topics %}
+                    <a href="?topic={{ code }}" class="topic-tag {% if current_topic == code %}active{% endif %}">{{ name }}</a>
+                    {% endfor %}
+                </div>
+                <a href="#" class="see-more">See more topics</a>
+            </section>
+        </aside>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if user %}Edit{% else %}Add{% endif %} User</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h2>{% if user %}Edit{% else %}Add{% endif %} User</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" name="name" class="form-control" value="{{ user.name|default_if_none:'' }}" required>
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" name="email" class="form-control" value="{{ user.email|default_if_none:'' }}" required>
+        </div>
+        <div class="form-group">
+            <label>Mobile Number:</label>
+            <input type="text" name="mobile_number" class="form-control" value="{{ user.mobile_number|default_if_none:'' }}" required>
+        </div>
+        <div class="form-group">
+            <label>Registration Number:</label>
+            <input type="text" name="registration_number" class="form-control" value="{{ user.registration_number|default_if_none:'' }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">{% if user %}Update{% else %}Add{% endif %}</button>
+        <a href="{% url 'user_list' %}" class="btn btn-default">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
